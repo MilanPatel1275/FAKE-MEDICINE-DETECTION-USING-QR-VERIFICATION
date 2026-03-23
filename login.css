@@ -1,0 +1,112 @@
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', sans-serif;
+}
+
+/* BACKGROUND IMAGE */
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  background:
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url("pharma.jpg");
+
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+
+/* LOGIN CARD */
+.login-card{
+  width:360px;
+  padding:40px 35px;
+  border-radius:20px;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(18px);
+  box-shadow:0 25px 45px rgba(0,0,0,0.35);
+  text-align:center;
+  color:white;
+  border:1px solid rgba(255,255,255,0.25);
+}
+
+/* LOGO */
+.logo{
+  font-size:36px;
+  margin-bottom:10px;
+}
+
+/* TITLE */
+.login-card h2{
+  margin-bottom:5px;
+  font-size:26px;
+  font-weight:700;
+}
+
+/* SUBTITLE */
+.login-card p{
+  font-size:14px;
+  opacity:.9;
+  margin-bottom:20px;
+}
+
+/* LABEL */
+label{
+  display:block;
+  text-align:left;
+  margin-top:14px;
+  font-size:13px;
+  font-weight:500;
+}
+
+/* INPUT */
+input{
+  width:100%;
+  padding:12px 14px;
+  margin-top:6px;
+  border-radius:12px;
+  border:none;
+  outline:none;
+  font-size:14px;
+  background:rgba(255,255,255,0.9);
+  transition:0.25s;
+}
+
+input:focus{
+  background:white;
+  box-shadow:0 0 0 3px rgba(255,255,255,0.4);
+  transform:scale(1.02);
+}
+
+/* BUTTON */
+button{
+  margin-top:25px;
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:14px;
+  background:linear-gradient(90deg,#22c55e,#16a34a);
+  color:white;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+  box-shadow:0 8px 20px rgba(0,0,0,0.25);
+}
+
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 25px rgba(0,0,0,0.35);
+}
+
+/* ERROR TEXT */
+#error{
+  color:#ffb4b4;
+  margin-top:12px;
+  font-size:14px;
+}

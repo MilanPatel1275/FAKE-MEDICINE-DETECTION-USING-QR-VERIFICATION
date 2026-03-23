@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Manufacturer Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+<div class="login-card">
+
+  <div class="logo">🛡️</div>
+
+  <h2>Manufacturer Login</h2>
+  <p>Please login to access manufacturer portal</p>
+
+  <label>User ID</label>
+  <input type="text" id="userid" placeholder="Enter User ID">
+
+  <label>Password</label>
+  <input type="password" id="password" placeholder="Enter Password">
+
+  <button onclick="login()">Login</button>
+
+  <p id="error"></p>
+
+</div>
+
+<script>
+function login(){
+
+  const userid = document.getElementById("userid").value.toUpperCase();
+  const pass = document.getElementById("password").value;
+
+  const validUser = "MED001";
+  const validPass = "MED001";
+
+  if(userid === validUser && pass === validPass){
+    window.location.href="manufacturer.html";
+  }else{
+    document.getElementById("error").innerText =
+      "Invalid User ID or Password";
+  }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Verify Medicine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="verify.css">
+
+<!-- QR image scanner -->
+<script src="https://cdn.jsdelivr.net/npm/jsqr/dist/jsQR.js"></script>
+</head>
+<body>
+
+<div class="verify-container">
+
+  <h1>Verify Medicine</h1>
+  <p class="subtitle">
+    Upload QR & enter serial number to verify authenticity
+  </p>
+
+  <div class="card">
+
+    <!-- UPLOAD -->
+    <label class="upload-box">
+      📁 Upload QR Code
+      <input type="file" id="qrInput" accept="image/*">
+    </label>
+
+    <canvas id="canvas" hidden></canvas>
+
+    <p id="qrStatus">No QR uploaded</p>
+
+    <!-- SERIAL INPUT -->
+    <input type="text" id="serialInput" placeholder="Enter Serial Number">
+
+    <button onclick="verifyMedicine()">Verify Medicine</button>
+
+    <div id="result"></div>
+
+  </div>
+</div>
+
+<script>
+
+let qrSerial = "";
+
+// QR IMAGE UPLOAD SCAN
+document.getElementById("qrInput").addEventListener("change", function(e){
+
+  const file = e.target.files[0];
+  if(!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = function(){
+
+    const img = new Image();
+
+    img.onload = function(){
+
+      const canvas = document.getElementById("canvas");
+      const ctx = canvas.getContext("2d");
+
+      canvas.width = img.width;
+      canvas.height = img.height;
+
+      ctx.drawImage(img, 0, 0);
+
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+
+      const code = jsQR(imageData.data, canvas.width, canvas.height);
+
+      if(code){
+
+        qrSerial = code.data.trim();
+
+        document.getElementById("qrStatus").innerHTML =
+          "✅ QR detected. Now enter serial manually.";
+
+      }else{
+
+        document.getElementById("qrStatus").innerHTML =
+          "❌ QR not detected. Try clear image.";
+
+      }
+
+    };
+
+    img.src = reader.result;
+  };
+
+  reader.readAsDataURL(file);
+
+});
+
+
+// VERIFY FUNCTION
+function verifyMedicine(){
+
+  const enteredSerial = document.getElementById("serialInput").value.trim();
+
+  if(qrSerial === ""){
+    alert("Upload QR first");
+    return;
+  }
+
+  if(enteredSerial === ""){
+    alert("Enter serial number");
+    return;
+  }
+
+  if(qrSerial !== enteredSerial){
+    document.getElementById("result").innerHTML =
+      "<div class='fake'>❌ QR & Serial do not match</div>";
+    return;
+  }
+
+  // Database verification
+  fetch("verify_medicine.php",{
+    method:"POST",
+    headers:{'Content-Type':'application/x-www-form-urlencoded'},
+    body:"serial="+enteredSerial
+  })
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById("result").innerHTML = data;
+  });
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Manufacturer Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="manufacturer.css">
+
+<!-- QR Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+<!-- ===== DASHBOARD WRAPPER ===== -->
+<div class="dashboard">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar">
+    <h2>🏭 Manufacturer</h2>
+
+    <button onclick="showForm()">➕ Add Medicine</button>
+    <button onclick="showRecords()">📄 Records</button>
+  </aside>
+
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="content">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <h1>Medicine Management</h1>
+      <p>Store medicines securely & generate QR codes</p>
+    </div>
+
+
+    <!-- ===== ADD MEDICINE SECTION ===== -->
+    <section id="form-section">
+
+      <h2 style="color:#f1f3f7;">Add New Medicine</h2>
+
+      <div class="form-layout">
+
+        <!-- LEFT FORM -->
+        <div class="form-area">
+
+          <label>Medicine Name</label>
+          <input id="name" placeholder="e.g. Paracetamol 500mg">
+
+          <label>Batch Number</label>
+          <input id="batch" placeholder="e.g. BT2024001">
+
+          <label>Serial Number</label>
+          <input id="serial" placeholder="e.g. SN123456">
+
+          <div class="row">
+            <div>
+              <label>Manufacturing Date</label>
+              <input type="date" id="mfg">
+            </div>
+
+            <div>
+              <label>Expiry Date</label>
+              <input type="date" id="exp">
+            </div>
+          </div>
+
+        <button class="primary" onclick="storeData()">
+          Store & Generate QR
+        </button>
+
+
+        </div>
+
+
+        <!-- RIGHT QR PREVIEW -->
+        <div class="qr-preview">
+          <h3>QR Code Preview</h3>
+
+          <div id="qr-box">
+            <p>QR will appear here</p>
+          </div>
+
+          <button class="download-btn" onclick="downloadQR()">
+            ⬇ Download QR Code
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ===== RECORDS SECTION ===== -->
+    <section id="records-section" style="display:none;">
+      <h2 style="color:#f1f3f7;">Stored Records</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Batch</th>
+            <th>Serial</th>
+            <th>MFG</th>
+            <th>EXP</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="recordsTable"></tbody>
+      </table>
+    </section>
+
+  </main>
+
+</div>
+
+<script src="manufacturer.js"></script>
+</body>
+</html>
+<style>
+  .content{
+    background:
+      linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+      url("medicine.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+  }
+  </style>
